@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App del Clima - Lian Apablaza</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #89f7fe, #66a6ff);
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: rgba(255,255,255,0.8);
+      padding: 1.2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #004aad;
+    }
+
+    .container {
+      margin-top: 3rem;
+    }
+
+    .tarjeta {
+      background: rgba(255,255,255,0.9);
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      width: 320px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .temperatura {
+      font-size: 3rem;
+      margin: 0.5rem 0;
+      color: #004aad;
+    }
+
+    input {
+      padding: 0.5rem;
+      width: 60%;
+      border: none;
+      border-radius: 8px;
+    }
+
+    button {
+      background-color: #004aad;
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      margin-left: 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #00347a;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>☀️ App del Clima - Lian Apablaza</h1>
+  </header>
+
+  <div class="container">
+    <div class="tarjeta">
+      <h2 id="ciudad">Santiago</h2>
+      <div class="temperatura" id="temp">22°C</div>
+      <p id="descripcion">Soleado con brisa suave</p>
+      <input type="text" id="buscar" placeholder="Ingresa una ciudad">
+      <button onclick="cambiarCiudad()">Buscar</button>
+    </div>
+  </div>
+
+  <script>
+    function cambiarCiudad() {
+      const ciudad = document.getElementById("buscar").value;
+      const ciudadMostrar = document.getElementById("ciudad");
+      const temp = document.getElementById("temp");
+      const descripcion = document.getElementById("descripcion");
+
+      if (ciudad.trim() === "") {
+        alert("Por favor, ingresa una ciudad.");
+        return;
+      }
+
+      // Datos simulados
+      const datos = {
+        "santiago": { temp: "22°C", desc: "Soleado con brisa suave" },
+        "valparaíso": { temp: "18°C", desc: "Nublado y ventoso" },
+        "concepción": { temp: "16°C", desc: "Lluvia ligera" }
+      };
+
+      const datosCiudad = datos[ciudad.toLowerCase()] || { temp: "??°C", desc: "Datos no disponibles" };
+
+      ciudadMostrar.textContent = ciudad.charAt(0).toUpperCase() + ciudad.slice(1);
+      temp.textContent = datosCiudad.temp;
+      descripcion.textContent = datosCiudad.desc;
+      document.getElementById("buscar").value = "";
+    }
+  </script>
+</body>
+</html>
